@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isha & Deep | Our Forever Story</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- PASSWORD SCREEN -->
+    <section class="screen active" id="welcomeScreen">
+
+        <div class="welcome-card">
+            <div class="small-label">A LITTLE WORLD MADE FOR YOU</div>
+
+            <div class="welcome-heart">♥</div>
+
+            <h1>Our Forever Story</h1>
+
+            <p class="welcome-names">Isha <span>&</span> Deep</p>
+
+            <p class="welcome-description">
+                A story full of memories, surprises, secrets and love.
+                But there's one little rule...
+            </p>
+
+            <p class="rule-text">
+                You must prove how well you remember us
+                before turning each page.
+            </p>
+
+            <input
+                type="password"
+                id="bookPassword"
+                placeholder="Enter our secret password"
+            >
+
+            <button class="primary-btn" onclick="enterBook()">
+                Open Our Story ♥
+            </button>
+
+            <p class="error-message" id="passwordError"></p>
+
+            <div class="tiny-note">Made with love, especially for you.</div>
+        </div>
+
+    </section>
+
+
+    <!-- BOOK SCREEN -->
+    <section class="screen" id="bookScreen">
+
+        <header class="top-bar">
+            <div class="brand">I ♥ D</div>
+
+            <div class="progress-area">
+                <span id="progressText">Page 1 of 13</span>
+                <div class="progress-track">
+                    <div id="progressFill"></div>
+                </div>
+            </div>
+        </header>
+
+
+        <main class="book-container">
+
+            <div class="book-cover" id="bookCover">
+
+                <div class="cover-decoration">✿</div>
+
+                <div class="cover-content">
+                    <p class="cover-top">THE STORY OF</p>
+
+                    <h1>Isha <span>&</span> Deep</h1>
+
+                    <div class="cover-line"></div>
+
+                    <h2>OUR FOREVER STORY</h2>
+
+                    <p class="cover-bottom">
+                        Every memory has a secret.<br>
+                        Every page has a surprise.
+                    </p>
+
+                    <button class="primary-btn" onclick="openBook()">
+                        Open the Book ♥
+                    </button>
+                </div>
+
+                <div class="cover-decoration bottom-decoration">✿</div>
+            </div>
+
+
+            <article class="story-page hidden" id="storyPage">
+
+                <div class="page-top">
+                    <span id="chapterNumber">CHAPTER 01</span>
+                    <span>♥</span>
+                </div>
+
+                <div class="page-content">
+
+                    <div class="chapter-icon" id="chapterIcon">💌</div>
+
+                    <p class="chapter-date" id="chapterDate"></p>
+
+                    <h1 id="chapterTitle"></h1>
+
+                    <p class="story-text" id="storyText"></p>
+
+                    <div class="special-note" id="specialNote"></div>
+
+                    <div class="surprise-box">
+
+                        <div class="surprise-heading">
+                            <span>🔐</span>
+                            <h2 id="challengeHeading">A Surprise for You</h2>
+                        </div>
+
+                        <p id="challengeQuestion"></p>
+
+                        <div id="answerArea"></div>
+
+                        <button
+                            class="primary-btn answer-btn"
+                            id="answerButton"
+                            onclick="checkAnswer()"
+                        >
+                            Unlock My Next Surprise ♥
+                        </button>
+
+                        <p class="answer-feedback" id="answerFeedback"></p>
+
+                    </div>
+
+                    <div class="page-footer">
+                        <span id="pageNumber">01</span>
+                        <span>ISH A ♥ DEEP</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- FINAL PAGE -->
+            <article class="final-page hidden" id="finalPage">
+
+                <div class="final-content">
+
+                    <div class="final-heart">♥</div>
+
+                    <p class="small-label">YOU UNLOCKED EVERY MEMORY</p>
+
+                    <h1>And the story continues...</h1>
+
+                    <p>
+                        Deep, you have reached the last page of this little book,
+                        but our real story is still being written.
+                    </p>
+
+                    <div class="final-message">
+                        I don't need a perfect story.
+                        I just want a lifetime of little moments,
+                        silly fights, endless laughter,
+                        annoying you, loving you,
+                        and choosing you every single day.
+                    </div>
+
+                    <h2>Isha <span>&</span> Deep</h2>
+
+                    <p class="wedding-date">
+                        02 February 2027
+                    </p>
+
+                    <div class="forever-text">
+                        TO BE CONTINUED... FOREVER ♥
+                    </div>
+
+                    <button class="primary-btn" onclick="showFinalLetter()">
+                        Open Your Last Letter 💌
+                    </button>
+
+                </div>
+
+            </article>
+
+        </main>
+
+
+        <footer class="navigation-bar" id="navigationBar">
+            <button class="nav-btn" onclick="previousPage()">
+                ← Previous
+            </button>
+
+            <span id="lockedIndicator">🔒 Next page is locked</span>
+
+            <button class="nav-btn" id="nextButton" disabled onclick="nextPage()">
+                Next →
+            </button>
+        </footer>
+
+    </section>
+
+
+    <!-- FINAL LOVE LETTER -->
+    <div class="modal hidden" id="letterModal">
+
+        <div class="letter-card">
+
+            <button class="close-modal" onclick="closeLetter()">×</button>
+
+            <div class="letter-icon">💌</div>
+
+            <p class="small-label">A LETTER FROM YOUR ISHA</p>
+
+            <h1>My Favourite Person</h1>
+
+            <p>
+                Dear Deep,
+            </p>
+
+            <p>
+                If you have reached here, it means you remembered
+                our little world, one surprise at a time.
+            </p>
+
+            <p>
+                From a simple Snapchat request to the day we decided
+                to spend our lives together, every chapter has become
+                a part of our story.
+            </p>
+
+            <p>
+                You are my favourite person to annoy, my favourite
+                person to laugh with, and someone I want beside me
+                through every chapter of life.
+            </p>
+
+            <p>
+                I cannot promise that every page ahead will be perfect.
+                But I promise that I want to keep writing them with you.
+            </p>
+
+            <h2>Forever yours,</h2>
+            <h1>Isha ♥</h1>
+
+            <div class="letter-footer">
+                OUR FOREVER STORY HAS JUST BEGUN.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="../js/script.js"></script>
+
+</body>
+</html>
