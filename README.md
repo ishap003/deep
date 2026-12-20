@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Isha & Deep — Our Forever Story
 
 A romantic, responsive digital scrapbook built with **HTML, CSS and vanilla JavaScript only**.
@@ -25,3 +26,6 @@ The password gate is a visual/entry feature only. The password is visible in cli
 
 ## Hosting
 This is a static website and can be deployed to GitHub Pages or Netlify. Keep the folder structure intact when uploading.
+=======
+# deep
+>>>>>>> dea94a948e07f08d3d7d60c990a09f759fdd95e5
